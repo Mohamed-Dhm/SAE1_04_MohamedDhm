@@ -1,1 +1,184 @@
 {% extends 'base.html.twig' %}
+
+{% block title %}Compétences & Preuves (AC) — Portfolio BUT R&T{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/competences.css') }}">
+{% endblock %}
+
+{% block body %}
+    {# --- EN-TÊTE --- #}
+    <section class="comp-header">
+        <div>
+            <span class="mono section-tag">// PORTFOLIO D'APPRENTISSAGE • BUT R&T 1ÈRE ANNÉE</span>
+            <h1>Apprentissages Critiques & Preuves</h1>
+            <p class="comp-intro">
+                Suivi structuré de mes compétences par bloc du référentiel BUT Réseaux & Télécommunications. Chaque fiche regroupe la <strong>preuve technique ciblée</strong>, les captures d'écran et mon <strong>retour d'expérience</strong>.
+            </p>
+        </div>
+
+        {# Barre de filtres par bloc #}
+        <div class="filter-bar" role="tablist">
+            <button class="filter-btn active" data-filter="ALL">Tous ({{ competences|length }})</button>
+            <button class="filter-btn" data-filter="RT1">RT1 • Administrer</button>
+            <button class="filter-btn" data-filter="RT2">RT2 • Connecter</button>
+            <button class="filter-btn" data-filter="RT3">RT3 • Programmer</button>
+        </div>
+    </section>
+
+    {# --- LISTE DES APPRENTISSAGES CRITIQUES --- #}
+    <section class="ac-list">
+        {% for ac in competences %}
+            <article class="glass-card ac-card" data-bloc="{{ ac.bloc }}">
+                {# En-tête cliquable de la carte AC #}
+                <div class="ac-summary" onclick="toggleAcCard(this)">
+                    <div class="ac-meta">
+                        <span class="badge ac-code">{{ ac.code }}</span>
+                        <span class="mono ac-ressource">{{ ac.ressource }}</span>
+                        <span class="ac-bloc-pill">{{ ac.bloc }}</span>
+                    </div>
+
+                    <h2 class="ac-title">{{ ac.titre }}</h2>
+
+                    <div class="ac-footer-bar">
+                        {# Indicateur d'auto-évaluation (1 à 4) #}
+                        <div class="level-indicator" title="Auto-évaluation : {{ ac.niveau }}/4">
+                            <span class="mono level-label">Niveau :</span>
+                            <div class="level-dots">
+                                {% for i in 1..4 %}
+                                    <span class="lvl-dot {{ i <= ac.niveau ? 'filled' : '' }}"></span>
+                                {% endfor %}
+                            </div>
+                            <span class="mono level-text">
+                                {{ ac.niveau == 4 ? 'Autonome (4/4)' : (ac.niveau == 3 ? 'Maîtrisé (3/4)' : 'En cours (' ~ ac.niveau ~ '/4)') }}
+                            </span>
+                        </div>
+
+                        <button type="button" class="btn-expand mono">
+                            <span class="expand-text">Ouvrir la fiche</span>
+                            <span class="expand-icon">+</span>
+                        </button>
+                    </div>
+                </div>
+
+                {# Contenu unique dépliable #}
+                <div class="ac-details">
+                    {# 1. Contexte & Description #}
+                    <div class="preuve-text-grid">
+                        <div class="text-block">
+                            <h3>Contexte (Ressource / SAÉ / Situation)</h3>
+                            <p>{{ ac.contexte }}</p>
+                        </div>
+                        <div class="text-block">
+                            <h3>Description & Justification de la maîtrise</h3>
+                            <p>{{ ac.description }}</p>
+                        </div>
+                    </div>
+
+                    {# 2. Les 4 étapes réflexives #}
+                    <div class="reflexion-grid">
+                        <div class="reflexion-step">
+                            <span class="reflexion-num mono">01. EXPÉRIENCE</span>
+                            <h4>Situation vécue</h4>
+                            <p>{{ ac.experience }}</p>
+                        </div>
+
+                        <div class="reflexion-step step-sentiment">
+                            <span class="reflexion-num mono">02. SENTIMENTS</span>
+                            <h4>Émotions et ressenti</h4>
+                            <p>{{ ac.sentiments }}</p>
+                        </div>
+
+                        <div class="reflexion-step">
+                            <span class="reflexion-num mono">03. ÉVALUATION</span>
+                            <h4>Bilan (bien / moins bien)</h4>
+                            <p>{{ ac.evaluation }}</p>
+                        </div>
+
+                        <div class="reflexion-step">
+                            <span class="reflexion-num mono">04. CONCLUSION</span>
+                            <h4>Ce que j'ai appris</h4>
+                            <p>{{ ac.conclusion }}</p>
+                        </div>
+                    </div>
+
+                    {# 3. Galerie de captures d'écran #}
+                    <div class="captures-section">
+                        <h3 class="captures-heading">Preuves visuelles & Captures</h3>
+                        {% if ac.captures is not empty %}
+                            <div class="captures-grid">
+                                {% for cap in ac.captures %}
+                                    <figure class="capture-item" onclick="openLightbox('{{ asset('images/preuves/' ~ cap.fichier) }}', '{{ cap.legende|e('js') }}')">
+                                        <img src="{{ asset('images/preuves/' ~ cap.fichier) }}" alt="{{ cap.legende }}" loading="lazy">
+                                        <figcaption>{{ cap.legende }} <span class="mono zoom-hint">[Agrandir]</span></figcaption>
+                                    </figure>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="empty-capture mono">
+                                [Capture à déposer dans public/images/preuves/ et déclarer dans le contrôleur]
+                            </div>
+                        {% endif %}
+
+                        {% if ac.lien_externe %}
+                            <a href="{{ ac.lien_externe }}" target="_blank" rel="noopener" class="external-link mono">
+                                ↗ Consulter le dépôt / fichier complet
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+
+    {# --- LIGHTBOX POUR ZOOMER SUR LES CAPTURES --- #}
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button type="button" class="lightbox-close" aria-label="Fermer">&times;</button>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="">
+            <p id="lightbox-caption"></p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    // Ouvrir / fermer une carte AC
+    function toggleAcCard(summaryEl) {
+        const card = summaryEl.closest('.ac-card');
+        const isOpen = card.classList.toggle('open');
+        const btnText = card.querySelector('.expand-text');
+        const btnIcon = card.querySelector('.expand-icon');
+        btnText.textContent = isOpen ? 'Fermer la fiche' : 'Ouvrir la fiche';
+        btnIcon.textContent = isOpen ? '−' : '+';
+    }
+
+    // Filtres par bloc (RT1, RT2, RT3)
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            document.querySelectorAll('.ac-card').forEach(card => {
+                card.style.display = (filter === 'ALL' || card.dataset.bloc === filter) ? 'block' : 'none';
+            });
+        });
+    });
+
+    // Zoom plein écran sur les captures
+    function openLightbox(src, caption) {
+        const lb = document.getElementById('lightbox');
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox-caption').textContent = caption;
+        lb.classList.add('active');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+</script>
+{% endblock %}  
