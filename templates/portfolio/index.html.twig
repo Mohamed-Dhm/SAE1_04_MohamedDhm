@@ -1,10 +1,212 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - Portfolio Mohamed Dhm{% endblock %}
+{% block title %}Accueil — Portfolio Réseaux & Télécoms{% endblock %}
+
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/index.css') }}">
 {% endblock %}
 
 {% block body %}
-    <h1 class="premier_test">test</h1>
+    {# --- 1. HERO SECTION + TERMINAL --- #}
+    <section class="hero">
+        <div class="hero-content">
+            <div class="availability-pill">
+                <span class="pulse-dot"></span>
+                <span>Étudiante en BUT Réseaux & Télécommunications (1ère année)</span>
+            </div>
+
+            <h1>
+                Concevoir, sécuriser et connecter les <span class="text-gradient">infrastructures de demain.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Moi c’est <strong>Mohamed</strong>. Passionnée par l'architecture réseau, l'administration système sous Linux et le développement web, j'aime comprendre comment les données circulent de la couche physique jusqu'à l'application.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{{ path('app_cv') }}" class="btn-primary">Explorer mon parcours & CV</a>
+                <a href="{{ path('app_competences') }}" class="btn-primary">Voir mes compétences</a>
+            </div>
+        </div>
+
+        {# Widget Terminal interactif visuel #}
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="mono terminal-title">student@but-rt:~</span>
+            </div>
+            <div class="terminal-body mono">
+                <p><span class="prompt">$</span> whoami</p>
+                <p class="output">Mohamed Dahmen — Future ingénieure / technicienne Réseaux & Cyber</p>
+
+                <p><span class="prompt">$</span> cat stack.json</p>
+                <p class="output">
+                    {<br>
+                    &nbsp;&nbsp;"reseaux": ["VLAN", "IPv4/IPv6", "Cisco", "Audit Wi-Fi", "Routage"],<br>
+                    &nbsp;&nbsp;"systemes": ["Linux", "Windows", "Virtualisation"],<br>
+                    &nbsp;&nbsp;"dev": ["Python", "C", "HTML", "CSS"]<br>
+                    }
+                </p>
+
+                <p><span class="prompt">$</span> ./status.sh</p>
+                <p class="output text-accent">✔ Curieux, rigoureux & prêt pour de nouveaux défis<span class="cursor">_</span></p>
+            </div>
+        </div>
+    </section>
+
+    {# --- 2. À PROPOS & ATOUTS --- #}
+    <section id="apropos" class="section">
+        <div class="section-header">
+            <span class="mono section-tag">// 01. PROFIL</span>
+            <h2>En quelques mots</h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="glass-card about-main">
+                <h3>Une approche terrain, du câble au code</h3>
+                <p>
+                    En BUT Réseaux & Télécommunications, je développe une double casquette : comprendre l'infrastructure matérielle (brassage, adressage, commutation, audit radio) tout en sachant automatiser et développer des outils logiciels propres (Python, scripts Linux).
+                </p>
+                <p>
+                    Ce qui me motive ? Résoudre des problèmes concrets, diagnostiquer une panne étape par étape et livrer des architectures claires et documentées.
+                </p>
+            </div>
+
+            <div class="glass-card about-stats">
+                <div class="stat-item">
+                    <span class="stat-number mono">BUT RT</span>
+                    <span class="stat-label">Formation orientée pratique & SAÉ</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number mono">360°</span>
+                    <span class="stat-label">Réseaux • Systèmes • Cyber • Dev</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number mono">100%</span>
+                    <span class="stat-label">Apprentissage par l'expérimentation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# --- 3. APERÇU PROJETS / SAÉ (HOOK RECRUTEUR) --- #}
+    <section id="projets" class="section">
+        <div class="section-header">
+            <span class="mono section-tag">// 02. RÉALISATIONS</span>
+            <h2>Ce que je construis en SAÉ</h2>
+            <p class="section-desc">Un aperçu concret des projets techniques menés durant mon cursus.</p>
+        </div>
+
+        <div class="projects-grid">
+            <article class="glass-card project-card">
+                <div class="project-top">
+                    <span class="badge">SAÉ 1.03 • Réseaux</span>
+                    <span class="mono project-year">2026</span>
+                </div>
+                <h3>Audit Wi-Fi & Câblage Structuré</h3>
+                <p>
+                    Analyse de couverture radio, tests de continuité cuivre RJ45 et chiffrage matériel pour la refonte de l'infrastructure.
+                </p>
+                <div class="project-tags mono">
+                    <span>Audit RF</span>
+                    <span>RJ45</span>
+                    <span>Architecture</span>
+                </div>
+            </article>
+
+            <article class="glass-card project-card">
+                <div class="project-top">
+                    <span class="badge">Infrastructure • Cisco</span>
+                    <span class="mono project-year">2026</span>
+                </div>
+                <h3>Segmentation VLAN & Commutation</h3>
+                <p>
+                    Conception et configuration d'un réseau d'entreprise segmenté (VLAN Data, VoIP, Administration) avec routage inter-VLAN et sécurisation des ports.
+                </p>
+                <div class="project-tags mono">
+                    <span>Cisco IOS</span>
+                    <span>VLAN</span>
+                    <span>IPv6</span>
+                </div>
+            </article>
+
+            <article class="glass-card project-card">
+                <div class="project-top">
+                    <span class="badge">Développement • Web</span>
+                    <span class="mono project-year">2026</span>
+                </div>
+                <h3>Portfolio & Applications Symfony</h3>
+                <p>
+                    Développement d'applications web structurées sous architecture MVC avec PHP 8, Symfony, Twig et gestion de versions collaborative sous Git/GitHub.
+                </p>
+                <div class="project-tags mono">
+                    <span>Symfony</span>
+                    <span>PHP 8</span>
+                    <span>Git</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    {# --- 4. LOISIRS & PERSONNALITÉ --- #}
+    <section id="loisirs" class="section">
+        <div class="section-header">
+            <span class="mono section-tag">// 03. HORS ÉCRAN</span>
+            <h2>Mes loisirs & ce qu'ils m'apportent</h2>
+            <p class="section-desc">Parce qu'un profil technique, c'est aussi un état d'esprit au quotidien.</p>
+        </div>
+
+        <div class="hobbies-grid">
+            <div class="glass-card hobby-card">
+                <div class="hobby-icon">⚡</div>
+                <h3>Street Workout & Callisthénie</h3>
+                <p>
+                    Entraînement au poids du corps exigeant régularité, patience et progression méthodique. Une vraie école de persévérance et de gestion de l'effort.
+                </p>
+                <span class="hobby-skill mono">→ Discipline & résilience</span>
+            </div>
+
+            <div class="glass-card hobby-card">
+                <div class="hobby-icon">🛠️</div>
+                <h3>Mécanique & Mobilité Électrique</h3>
+                <p>
+                    Entretien, diagnostic de pannes et réparation matérielle (pneumatiques, électronique légère). J'aime ouvrir, comprendre et réparer par moi-même.
+                </p>
+                <span class="hobby-skill mono">→ Esprit de diagnostic & débrouillardise</span>
+            </div>
+
+            <div class="glass-card hobby-card">
+                <div class="hobby-icon">🎨</div>
+                <h3>Peinture & Création Visuelle</h3>
+                <p>
+                    Pratique artistique demandant précision et sens de l'esthétique. Un atout direct quand il s'agit de concevoir des schémas réseau lisibles ou des interfaces soignées.
+                </p>
+                <span class="hobby-skill mono">→ Sens du détail & créativité</span>
+            </div>
+
+            <div class="glass-card hobby-card">
+                <div class="hobby-icon">⚙️</div>
+                <h3>Scripting & Automatisation</h3>
+                <p>
+                    Création de petits scripts Python et d'outils personnels pour automatiser des tâches répétitives et explorer de nouvelles technologies par curiosité.
+                </p>
+                <span class="hobby-skill mono">→ Curiosité & optimisation</span>
+            </div>
+        </div>
+    </section>
+
+    {# --- 5. CALL TO ACTION FINAL --- #}
+    <section class="cta-banner glass-card">
+        <div class="cta-text">
+            <h2>Envie d'en savoir plus sur mon parcours ?</h2>
+            <p>Consulte le détail de mes compétences techniques, mes certifications et mon CV complet.</p>
+        </div>
+        <a href="{{ path('app_cv') }}" class="btn-primary">Voir mes Compétences / CV →</a>
+    </section>
 {% endblock %}

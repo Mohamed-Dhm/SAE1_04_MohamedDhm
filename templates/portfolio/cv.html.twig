@@ -1,0 +1,231 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Compétences & CV — Portfolio Réseaux & Télécoms{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/cv.css') }}">
+{% endblock %}
+
+{% block body %}
+    {# --- 1. EN-TÊTE & TÉLÉCHARGEMENT CV --- #}
+    <section class="cv-header">
+        <div>
+            <span class="mono section-tag">// CURRICULUM VITAE & COMPÉTENCES</span>
+            <h1>Parcours & Savoir-faire</h1>
+            <p class="cv-intro">
+                Étudiant en 1ère année de <strong>BUT Réseaux & Télécommunications à l'IUT de Roanne</strong>. Curieux, adaptable et doté d'une grande capacité d'apprentissage, je me spécialise dans l'architecture réseau, la commutation et l'administration système.
+            </p>
+        </div>
+
+        <div class="cv-actions">
+            {# Dépose ton PDF dans public/docs/cv.pdf pour activer le bouton #}
+            <a href="{{ asset('docs/cv.pdf') }}" class="btn-primary" target="_blank" download>
+                ↓ Télécharger mon CV (PDF)
+            </a>
+        </div>
+    </section>
+
+    {# --- 2. COMPÉTENCES TECHNIQUES (BLOCS BUT RT) --- #}
+    <section class="section">
+        <div class="section-header">
+            <span class="mono section-tag">// 01. COMPÉTENCES TECHNIQUES</span>
+            <h2>Domaines de maîtrise</h2>
+        </div>
+
+        <div class="skills-grid">
+            {# Carte mise en avant : son domaine préféré (Réseaux / R1.03) #}
+            <div class="glass-card skill-card skill-featured">
+                <div class="skill-top">
+                    <span class="badge">Administrer • Coup de cœur</span>
+                    <span class="mono skill-code">R1.03 / R1.01</span>
+                </div>
+                <h3>Réseaux & Commutation</h3>
+                <p>
+                    Configuration d'équipements actifs, structuration de réseaux locaux et analyse de trames. C'est le domaine dans lequel je m'épanouis le plus en TP.
+                </p>
+                <ul class="skill-list">
+                    <li>Configuration de <strong>switchs</strong> (VLAN, trunking, sécurisation de ports)</li>
+                    <li>Adressage <strong>IPv4 / IPv6</strong> & découpage en sous-réseaux</li>
+                    <li>Simulation et maquettage sous <strong>Cisco Packet Tracer</strong></li>
+                    <li>Administration système de base sous <strong>Linux</strong></li>
+                </ul>
+            </div>
+
+            <div class="glass-card skill-card">
+                <div class="skill-top">
+                    <span class="badge">Connecter</span>
+                    <span class="mono skill-code">Télécoms</span>
+                </div>
+                <h3>Infrastructures & Transmission</h3>
+                <p>
+                    Compréhension de la couche physique, des supports de transmission et du déploiement matériel sur le terrain.
+                </p>
+                <ul class="skill-list">
+                    <li>Câblage structuré cuivre (<strong>RJ45</strong>, brassage, tests de continuité)</li>
+                    <li>Notions de transmission du signal & supports optiques/radio</li>
+                    <li>Diagnostic physique et vérification de connectivité</li>
+                </ul>
+            </div>
+
+            <div class="glass-card skill-card">
+                <div class="skill-top">
+                    <span class="badge">Programmer</span>
+                    <span class="mono skill-code">NSI & BUT</span>
+                </div>
+                <h3>Développement & Outils</h3>
+                <p>
+                    Bases solides acquises dès le lycée (spécialité NSI & Maths) et approfondies en développement web et scripting.
+                </p>
+                <ul class="skill-list">
+                    <li><strong>Python & C :</strong> algorithmique et automatisation</li>
+                    <li><strong>Web :</strong> PHP 8, framework <strong>Symfony</strong>, Twig, HTML/CSS</li>
+                    <li><strong>Outils :</strong> Git / GitHub, environnement Linux & terminal</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {# --- 3. FORMATION & EXPÉRIENCES (2 COLONNES) --- #}
+    <section class="section timeline-section">
+        {# Colonne Formation #}
+        <div>
+            <div class="section-header">
+                <span class="mono section-tag">// 02. FORMATION</span>
+                <h2>Parcours académique</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot active"></div>
+                    <span class="mono timeline-date">2026 — Présent</span>
+                    <h3>BUT Réseaux & Télécommunications</h3>
+                    <span class="timeline-place">IUT de Roanne — Université Jean Monnet</span>
+                    <p>
+                        Apprentissage pratique via les Situations d'Apprentissage et d'Évaluation (SAÉ) : administration réseau, télécommunications, programmation et cybersécurité.
+                    </p>
+                </div>
+
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot"></div>
+                    <span class="mono timeline-date">[Année d'obtention]</span>
+                    <h3>Baccalauréat Général — Mention Bien</h3>
+                    <span class="timeline-place">France</span>
+                    <p>
+                        Spécialités <strong>Numérique et Sciences Informatiques (NSI)</strong> et <strong>Mathématiques</strong>. Acquisition d'une logique algorithmique et analytique rigoureuse.
+                    </p>
+                </div>
+
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot"></div>
+                    <span class="mono timeline-date">[Année d'obtention]</span>
+                    <h3>Diplôme National du Brevet — Mention Très Bien</h3>
+                    <span class="timeline-place">France</span>
+                    <p>
+                        Scolarité internationale (Tunisie jusqu'à 12 ans, puis poursuite en France), forgeant une forte capacité d'adaptation.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {# Colonne Expériences #}
+        <div>
+            <div class="section-header">
+                <span class="mono section-tag">// 03. EXPÉRIENCES</span>
+                <h2>Stages & Terrain</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot"></div>
+                    <span class="mono timeline-date">[Dates du stage]</span>
+                    <h3>Stage — Secrétaire / Assistante d'agence</h3>
+                    <span class="timeline-place">CRIT Intérim • Roanne</span>
+                    <ul class="exp-list">
+                        <li>Accueil physique et standard téléphonique (orientation des candidats et entreprises).</li>
+                        <li>Participation et assistance lors des entretiens de recrutement.</li>
+                        <li>Gestion administrative, saisie de dossiers et organisation quotidienne de l'agence.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item glass-card">
+                    <div class="timeline-dot"></div>
+                    <span class="mono timeline-date">[Dates du stage]</span>
+                    <h3>Stage d'observation & d'engagement</h3>
+                    <span class="timeline-place">Croix-Rouge Française</span>
+                    <ul class="exp-list">
+                        <li>Découverte du secteur social, associatif et de l'aide de proximité.</li>
+                        <li>Accueil du public, écoute active et travail en équipe avec les bénévoles.</li>
+                        <li>Développement du sens du service, de l'empathie et de la réactivité.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# --- 4. LANGUES & ATOUTS PERSONNELS --- #}
+    <section class="section">
+        <div class="section-header">
+            <span class="mono section-tag">// 04. LANGUES & SAVOIR-ÊTRE</span>
+            <h2>Ouverture & Profil humain</h2>
+        </div>
+
+        <div class="bottom-grid">
+            {# Carte Langues #}
+            <div class="glass-card">
+                <h3 class="card-subtitle">Langues parlées</h3>
+                <div class="languages-list">
+                    <div class="lang-item">
+                        <div class="lang-info">
+                            <strong>Français</strong>
+                            <span class="text-muted">Courant / Bilingue</span>
+                        </div>
+                        <span class="badge">Natif / C2</span>
+                    </div>
+
+                    <div class="lang-item">
+                        <div class="lang-info">
+                            <strong>Arabe</strong>
+                            <span class="text-muted">Bilingue (parlé & compris couramment)</span>
+                        </div>
+                        <span class="badge">Bilingue</span>
+                    </div>
+
+                    <div class="lang-item">
+                        <div class="lang-info">
+                            <strong>Anglais</strong>
+                            <span class="text-muted">Lecture de documentation technique & échange</span>
+                        </div>
+                        <span class="badge">Niveau B2+</span>
+                    </div>
+                </div>
+            </div>
+
+            {# Carte Soft Skills #}
+            <div class="glass-card">
+                <h3 class="card-subtitle">Mes points forts au quotidien</h3>
+                <div class="softskills-grid">
+                    <div class="softskill-box">
+                        <span class="mono text-accent">01.</span>
+                        <strong>Apprentissage rapide</strong>
+                        <p>Assimilation rapide des nouveaux outils, protocoles et environnements techniques.</p>
+                    </div>
+                    <div class="softskill-box">
+                        <span class="mono text-accent">02.</span>
+                        <strong>Adaptabilité</strong>
+                        <p>Parcours biculturel et aisance aussi bien derrière un terminal qu'au contact du public.</p>
+                    </div>
+                    <div class="softskill-box">
+                        <span class="mono text-accent">03.</span>
+                        <strong>Communication claire</strong>
+                        <p>Expérience en accueil téléphonique et entretiens : je sais vulgariser et écouter.</p>
+                    </div>
+                    <div class="softskill-box">
+                        <span class="mono text-accent">04.</span>
+                        <strong>Esprit d'analyse</strong>
+                        <p>Rigueur issue des mathématiques et de la NSI appliquée au diagnostic réseau.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

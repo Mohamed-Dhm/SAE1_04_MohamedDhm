@@ -1,3 +1,358 @@
-.premier_test{
-    color: aqua;
+/* --- HERO SECTION --- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+    padding: 20px 0 60px;
+}
+
+.availability-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    color: var(--accent);
+    margin-bottom: 22px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+    max-width: 560px;
+}
+
+.hero-subtitle strong {
+    color: var(--text-main);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #070b14;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+    font-weight: 500;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-secondary:hover {
+    border-color: var(--border-hover);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- TERMINAL WIDGET --- */
+.terminal-window {
+    background: #090e1a;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.terminal-header {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.terminal-dots .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
+
+.terminal-title {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.terminal-body {
+    padding: 20px;
+    font-size: 0.86rem;
+    line-height: 1.65;
+}
+
+.terminal-body .prompt {
+    color: var(--success);
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.terminal-body .output {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.terminal-body .output:last-child {
+    margin-bottom: 0;
+}
+
+.cursor {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* --- SECTIONS COMMUNES --- */
+.section {
+    margin-top: 72px;
+}
+
+.section-header {
+    margin-bottom: 28px;
+}
+
+.section-tag {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.section-header h2 {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* --- À PROPOS --- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.about-main h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.about-main p {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.about-main p:last-child {
+    margin-bottom: 0;
+}
+
+.about-stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.stat-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.stat-divider {
+    height: 1px;
+    background: var(--border-subtle);
+}
+
+/* --- PROJETS / SAÉ --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.project-year {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.project-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tags span {
+    font-size: 0.76rem;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px 9px;
+    border-radius: 6px;
+}
+
+/* --- LOISIRS --- */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.hobby-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.hobby-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.hobby-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.hobby-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.hobby-skill {
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+/* --- CTA BANNER --- */
+.cta-banner {
+    margin-top: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(56, 189, 248, 0.1));
+}
+
+.cta-text h2 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+}
+
+.cta-text p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .hero,
+    .about-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .hobbies-grid {
+        grid-template-columns: 1fr;
+    }
 }
