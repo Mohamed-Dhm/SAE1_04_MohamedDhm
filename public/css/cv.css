@@ -11,6 +11,7 @@
 .section-tag {
     display: block;
     font-size: 0.82rem;
+    font-weight: 600;
     color: var(--accent);
     margin-bottom: 6px;
 }
@@ -38,7 +39,7 @@
 .btn-primary {
     display: inline-block;
     background: var(--accent);
-    color: #070b14;
+    color: #ffffff;
     font-weight: 600;
     padding: 12px 22px;
     border-radius: 10px;
@@ -49,7 +50,7 @@
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
 }
 
 /* --- SECTIONS --- */
@@ -78,10 +79,11 @@
     flex-direction: column;
 }
 
-/* Mise en valeur du domaine favori (Réseaux / R1.03) */
+/* Mise en valeur sobre du domaine favori (Réseaux / R1.03) */
 .skill-featured {
-    border-color: rgba(56, 189, 248, 0.35);
-    background: linear-gradient(160deg, rgba(15, 23, 42, 0.85) 0%, rgba(56, 189, 248, 0.08) 100%);
+    background: #ffffff;
+    border-color: rgba(29, 78, 216, 0.4);
+    border-top: 3px solid var(--accent);
 }
 
 .skill-top {
@@ -91,10 +93,15 @@
     gap: 8px;
     margin-bottom: 16px;
 }
+.skill-top .badge {
+    white-space: nowrap;
+    font-size: 0.74rem;
+}
 
 .skill-code {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--text-muted);
+    white-space: nowrap;
 }
 
 .skill-card h3 {
@@ -164,17 +171,18 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #0f172a;
+    background: #ffffff;
     border: 2px solid var(--accent);
 }
 
 .timeline-dot.active {
     background: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .timeline-date {
     font-size: 0.8rem;
+    font-weight: 600;
     color: var(--accent);
     display: block;
     margin-bottom: 6px;
@@ -254,7 +262,7 @@
 }
 
 .softskill-box {
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--bg-main);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     padding: 14px;

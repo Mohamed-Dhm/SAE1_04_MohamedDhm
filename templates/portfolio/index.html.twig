@@ -10,22 +10,19 @@
     {# --- 1. HERO SECTION + TERMINAL --- #}
     <section class="hero">
         <div class="hero-content">
-            <div class="availability-pill">
-                <span class="pulse-dot"></span>
-                <span>Étudiante en BUT Réseaux & Télécommunications (1ère année)</span>
-            </div>
+           
 
             <h1>
-                Concevoir, sécuriser et connecter les <span class="text-gradient">infrastructures de demain.</span>
+                DAHMEN Mohamed — <span class="text-gradient">Réseaux & Télécommunications</span>
             </h1>
 
             <p class="hero-subtitle">
-                Moi c’est <strong>Mohamed</strong>. Passionnée par l'architecture réseau, l'administration système sous Linux et le développement web, j'aime comprendre comment les données circulent de la couche physique jusqu'à l'application.
+                Étudiant en première année de BUT R&T à l’IUT de Roanne Groupe B2, je me passionne pour l’architecture réseau, la commutation sur switch Cisco et le développement web.
             </p>
 
             <div class="hero-actions">
-                <a href="{{ path('app_cv') }}" class="btn-primary">Explorer mon parcours & CV</a>
-                <a href="{{ path('app_competences') }}" class="btn-primary">Voir mes compétences</a>
+                <a href="{{ path('app_competences') }}" class="btn-primary">Voir mes compétences (AC)</a>
+                <a href="{{ path('app_cv') }}" class="btn-secondary">Consulter mon CV</a>
             </div>
         </div>
 
@@ -154,54 +151,26 @@
         </div>
     </section>
 
-    {# --- 4. LOISIRS & PERSONNALITÉ --- #}
-    <section id="loisirs" class="section">
-        <div class="section-header">
-            <span class="mono section-tag">// 03. HORS ÉCRAN</span>
-            <h2>Mes loisirs & ce qu'ils m'apportent</h2>
-            <p class="section-desc">Parce qu'un profil technique, c'est aussi un état d'esprit au quotidien.</p>
-        </div>
-
-        <div class="hobbies-grid">
-            <div class="glass-card hobby-card">
-                <div class="hobby-icon">⚡</div>
-                <h3>Street Workout & Gym</h3>
-                <p>
-                    I go to the gym 3 times a Week and and i have a street workout once a week i enjoy doing sport it let me stay calm, think positive and keep me far from negative Energy sometimes caused by school. It help me learn patience and regularity.
-                </p>
-                <span class="hobby-skill mono">→ Discipline & résilience</span>
-            </div>
-
-            <div class="glass-card hobby-card">
-                <div class="hobby-icon">🛠️</div>
-                <h3>Mécanique & Mobilité Électrique</h3>
-                <p>
-                    Entretien, diagnostic de pannes et réparation matérielle (pneumatiques, électronique légère). J'aime ouvrir, comprendre et réparer par moi-même.
-                </p>
-                <span class="hobby-skill mono">→ Esprit de diagnostic & débrouillardise</span>
-            </div>
-
-            <div class="glass-card hobby-card">
-                <div class="hobby-icon">🎨</div>
-                <h3>Peinture & Création Visuelle</h3>
-                <p>
-                    Pratique artistique demandant précision et sens de l'esthétique. Un atout direct quand il s'agit de concevoir des schémas réseau lisibles ou des interfaces soignées.
-                </p>
-                <span class="hobby-skill mono">→ Sens du détail & créativité</span>
-            </div>
-
-            <div class="glass-card hobby-card">
-                <div class="hobby-icon">⚙️</div>
-                <h3>Scripting & Automatisation</h3>
-                <p>
-                    I enjoy creating python scripts and personnal Tools just for my Curiosity im helped with the ia but it feeds my knowledge at the same <time datetime="" class=""></time>
-                </p>
-                <span class="hobby-skill mono">→ Curiosité & optimisation</span>
+     <section class="section">
+        <div class="container p-4 p-md-5 bg-white border rounded-3 shadow-sm">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge mb-2">Découvrir mon univers</span>
+                    <h2 class="h3 fw-bold mb-2">Pour en savoir plus</h2>
+                    <p class="text-muted mb-0">
+                        Au-delà des TP réseaux et du code : découvre en images mes loisirs, mes passions (callisthénie, mécanique, peinture) ainsi que mes projets personnels.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ path('app_loisirs') }}" class="btn btn-primary px-4 py-2 fw-semibold">
+                        Explorer mes loisirs & projets →
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    {# --- 5. CALL TO ACTION FINAL --- #}
+    {# --- 4. LOISIRS & PERSONNALITÉ --- #}
     <section class="cta-banner glass-card">
         <div class="cta-text">
             <h2>Envie d'en savoir plus sur mon parcours ?</h2>
@@ -209,4 +178,9 @@
         </div>
         <a href="{{ path('app_cv') }}" class="btn-primary">Voir mes Compétences / CV →</a>
     </section>
+
+
+
+    
+   
 {% endblock %}

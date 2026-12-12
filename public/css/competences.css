@@ -10,6 +10,7 @@
 .section-tag {
     display: block;
     font-size: 0.82rem;
+    font-weight: 600;
     color: var(--accent);
     margin-bottom: 6px;
 }
@@ -37,7 +38,7 @@
 }
 
 .filter-btn {
-    background: rgba(255, 255, 255, 0.04);
+    background: #ffffff;
     border: 1px solid var(--border-subtle);
     color: var(--text-muted);
     padding: 8px 16px;
@@ -54,9 +55,10 @@
 }
 
 .filter-btn.active {
-    background: rgba(56, 189, 248, 0.14);
+    background: var(--accent-soft);
     border-color: var(--accent);
     color: var(--accent);
+    font-weight: 600;
 }
 
 /* --- LISTE DES CARTES AC --- */
@@ -83,7 +85,7 @@
 }
 
 .ac-summary:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: #fafafa;
 }
 
 .ac-meta {
@@ -101,7 +103,7 @@
 .ac-ressource {
     font-size: 0.82rem;
     color: var(--text-main);
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--bg-surface);
     padding: 3px 10px;
     border-radius: 6px;
 }
@@ -150,25 +152,30 @@
     width: 18px;
     height: 6px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #e2e5ea;
 }
 
 .lvl-dot.filled {
     background: var(--success);
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
 }
 
 .btn-expand {
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: var(--accent-soft);
+    border: 1px solid rgba(29, 78, 216, 0.2);
     color: var(--accent);
     padding: 6px 14px;
     border-radius: 8px;
     font-size: 0.82rem;
+    font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    transition: background 0.2s ease;
+}
+
+.btn-expand:hover {
+    background: rgba(29, 78, 216, 0.12);
 }
 
 /* --- CONTENU DÉPLIABLE UNIQUE --- */
@@ -176,7 +183,7 @@
     display: none;
     padding: 24px 24px 28px;
     border-top: 1px solid var(--border-subtle);
-    background: rgba(7, 11, 20, 0.45);
+    background: #f9fafb;
 }
 
 .ac-card.open .ac-details {
@@ -192,7 +199,7 @@
 }
 
 .text-block {
-    background: rgba(255, 255, 255, 0.025);
+    background: #ffffff;
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 18px;
@@ -219,15 +226,15 @@
 }
 
 .reflexion-step {
-    background: rgba(255, 255, 255, 0.02);
+    background: #ffffff;
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 16px 18px;
 }
 
 .step-sentiment {
-    border-color: rgba(129, 140, 248, 0.35);
-    background: rgba(129, 140, 248, 0.06);
+    border-color: #ddd6fe;
+    background: #f5f3ff;
 }
 
 .reflexion-num {
@@ -239,7 +246,7 @@
 }
 
 .step-sentiment .reflexion-num {
-    color: #a5b4fc;
+    color: #6d28d9;
 }
 
 .reflexion-step h4 {
@@ -266,22 +273,25 @@
 }
 
 .capture-item {
-    background: #090e1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     overflow: hidden;
     cursor: zoom-in;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .capture-item:hover {
     border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
 .capture-item img {
     width: 100%;
-    height: 190px;
-    object-fit: cover;
+    height: auto;
     display: block;
 }
 
@@ -289,16 +299,19 @@
     padding: 10px 12px;
     font-size: 0.82rem;
     color: var(--text-muted);
+    border-top: 1px solid var(--border-subtle);
 }
 
 .zoom-hint {
     color: var(--accent);
+    font-weight: 500;
     margin-left: 4px;
 }
 
 .empty-capture {
+    background: #ffffff;
     padding: 18px;
-    border: 1px dashed var(--border-subtle);
+    border: 1px dashed var(--border-hover);
     border-radius: 10px;
     color: var(--text-muted);
     font-size: 0.82rem;
@@ -311,6 +324,7 @@
     color: var(--accent);
     text-decoration: none;
     font-size: 0.85rem;
+    font-weight: 500;
 }
 
 /* --- LIGHTBOX --- */
@@ -318,7 +332,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(3, 6, 14, 0.9);
+    background: rgba(15, 23, 42, 0.88);
     z-index: 999;
     align-items: center;
     justify-content: center;
@@ -338,12 +352,12 @@
     max-width: 100%;
     max-height: 80vh;
     border-radius: 10px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .lightbox-content p {
     margin-top: 12px;
-    color: var(--text-main);
+    color: #f4f4f5;
     font-size: 0.92rem;
 }
 
@@ -353,7 +367,7 @@
     right: 28px;
     background: none;
     border: none;
-    color: #fff;
+    color: #ffffff;
     font-size: 2.2rem;
     cursor: pointer;
 }

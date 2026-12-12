@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pour en savoir plus — DAHMEN Mohamed{% endblock %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/loisirs.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="container py-2">
+    <div class="mb-5 pb-3 border-bottom">
+        <span class="mono text-accent fw-semibold" style="font-size: 0.82rem;">// LOISIRS, PASSIONS & PROJETS</span>
+        <h1 class="fw-bold mt-1 mb-2">Pour en savoir plus</h1>
+        <p class="text-muted mb-0" style="max-width: 700px;">
+            Un aperçu en images de ce qui m’anime en dehors des cours à l’IUT de Roanne : sport, mécanique, création visuelle et projets techniques.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        {# Carte 1 : Sport / Callisthénie #}
+        <div class="col-lg-6">
+    <div class="card loisir-card loisir-portrait h-100 border rounded-3 shadow-sm overflow-hidden">
+        <img src="{{ asset('images/salle.jpg') }}" class="card-img-top" alt="Street workout et musculation">
+        <div class="card-body p-4">
+            <span class="badge mb-2">Passion & Discipline</span>
+            <h2 class="h5 fw-bold">Callisthénie & Musculation</h2>
+            <p class="card-text text-muted small mb-0">
+                Pratique régulière du street workout et de la musculation...
+            </p>
+        </div>
+    </div>
+</div>
+
+{# Exemple pour une photo PAYSAGE (16:9) #}
+<div class="col-lg-6">
+    <div class="card loisir-card loisir-portrait h-100 border rounded-3 shadow-sm overflow-hidden">
+        <img src="{{ asset('images/trottinette.jpg') }}" class="card-img-top" alt="Projets personnels">
+        <div class="card-body p-4">
+            <span class="badge mb-2">Passion</span>
+            <h2 class="h5 fw-bold" style="p">Mobilité electrique</h2>
+            <p class="card-text text-muted small mb-0">
+                Intéret pour la mobilité éléctrique
+            </p>
+        </div>
+    </div>
+</div>
+
+        {# Carte 3 : Peinture & Création #}
+        <div class="col-md-6">
+            <div class="card loisir-card loisir-paysage h-100 border rounded-3 shadow-sm overflow-hidden">
+                <img src="{{ asset('images/dirt.jpg') }}" class="card-img-top" alt="Peinture et création artistique" style="height: 230px; object-fit: cover;">
+                <div class="card-body p-4">
+                    <span class="badge mb-2">Passion</span>
+                    <h2 class="h5 fw-bold">Motocross / Dirtbike</h2>
+                    <p class="card-text text-muted small mb-0">
+                        Une trés grande passion des motos et de leur mécanique.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {# Carte 4 : Projets & Envies #}
+        <div class="col-md-6">
+            <div class="card h-100 border rounded-3 shadow-sm overflow-hidden">
+                <img src="{{ asset('images/site.jpg') }}" class="card-img-top" alt="Projets personnels informatiques" style="height: 230px; object-fit: cover;">
+                <div class="card-body p-4">
+                    <span class="badge mb-2">Projets & Envies</span>
+                    <h2 class="h5 fw-bold">Création de site internet</h2>
+                    <p class="card-text text-muted small mb-0">
+                        Création de site internet pour le loisir, familiarisation avec Html / Css.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">← Retour à l’accueil</a>
+    </div>
+</div>
+{% endblock %}

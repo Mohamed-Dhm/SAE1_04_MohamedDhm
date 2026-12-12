@@ -63,17 +63,6 @@
 
                 {# Contenu unique dépliable #}
                 <div class="ac-details">
-                    {# 1. Contexte & Description #}
-                    <div class="preuve-text-grid">
-                        <div class="text-block">
-                            <h3>Contexte (Ressource / SAÉ / Situation)</h3>
-                            <p>{{ ac.contexte }}</p>
-                        </div>
-                        <div class="text-block">
-                            <h3>Description & Justification de la maîtrise</h3>
-                            <p>{{ ac.description }}</p>
-                        </div>
-                    </div>
 
                     {# 2. Les 4 étapes réflexives #}
                     <div class="reflexion-grid">
@@ -96,9 +85,21 @@
                         </div>
 
                         <div class="reflexion-step">
-                            <span class="reflexion-num mono">04. CONCLUSION</span>
+                            <span class="reflexion-num mono">04. ANALYSES</span>
+                            <h4>Savoirs mobilisés</h4>  
+                            <p>{{ ac.analyses }}</p>
+                        </div>
+
+                        <div class="reflexion-step">
+                            <span class="reflexion-num mono">05. CONCLUSION</span>
                             <h4>Ce que j'ai appris</h4>
                             <p>{{ ac.conclusion }}</p>
+                        </div>
+
+                        <div class="reflexion-step">
+                            <span class="reflexion-num mono">06. PLANS D'ACTIONS</span>
+                            <h4>Actions concrètes pour progresser</h4>
+                            <p>{{ ac.progression }}</p>
                         </div>
                     </div>
 

@@ -11,11 +11,12 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: var(--accent-soft);
+    border: 1px solid rgba(29, 78, 216, 0.2);
     padding: 6px 14px;
     border-radius: 999px;
     font-size: 0.84rem;
+    font-weight: 500;
     color: var(--accent);
     margin-bottom: 22px;
 }
@@ -25,7 +26,6 @@
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
 }
 
 .hero h1 {
@@ -36,9 +36,7 @@
 }
 
 .text-gradient {
-    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent);
 }
 
 .hero-subtitle {
@@ -60,7 +58,7 @@
 
 .btn-primary {
     background: var(--accent);
-    color: #070b14;
+    color: #ffffff;
     font-weight: 600;
     padding: 12px 22px;
     border-radius: 10px;
@@ -71,11 +69,11 @@
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.04);
+    background: #ffffff;
     color: var(--text-main);
     border: 1px solid var(--border-subtle);
     font-weight: 500;
@@ -88,25 +86,26 @@
 
 .btn-secondary:hover {
     border-color: var(--border-hover);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-surface);
 }
 
-/* --- TERMINAL WIDGET --- */
+/* --- TERMINAL WIDGET (reste sombre pour le contraste) --- */
 .terminal-window {
-    background: #090e1a;
-    border: 1px solid var(--border-subtle);
+    background: #18181b;
+    color: #f4f4f5;
+    border: 1px solid #27272a;
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
 }
 
 .terminal-header {
-    background: rgba(255, 255, 255, 0.03);
+    background: #222226;
     padding: 12px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid #2e2e33;
 }
 
 .terminal-dots {
@@ -126,7 +125,7 @@
 
 .terminal-title {
     font-size: 0.8rem;
-    color: var(--text-muted);
+    color: #a1a1aa;
 }
 
 .terminal-body {
@@ -136,18 +135,22 @@
 }
 
 .terminal-body .prompt {
-    color: var(--success);
+    color: #34d399;
     font-weight: 700;
     margin-right: 6px;
 }
 
 .terminal-body .output {
-    color: var(--text-muted);
+    color: #d4d4d8;
     margin-bottom: 14px;
 }
 
 .terminal-body .output:last-child {
     margin-bottom: 0;
+}
+
+.terminal-body .text-accent {
+    color: #34d399;
 }
 
 .cursor {
@@ -170,6 +173,7 @@
 .section-tag {
     display: block;
     font-size: 0.82rem;
+    font-weight: 600;
     color: var(--accent);
     margin-bottom: 6px;
 }
@@ -278,7 +282,7 @@
 .project-tags span {
     font-size: 0.76rem;
     color: var(--text-main);
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-surface);
     padding: 3px 9px;
     border-radius: 6px;
 }
@@ -314,6 +318,7 @@
 
 .hobby-skill {
     font-size: 0.8rem;
+    font-weight: 500;
     color: var(--accent);
 }
 
@@ -324,7 +329,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(56, 189, 248, 0.1));
+    background: #ffffff;
+    border-left: 4px solid var(--accent);
 }
 
 .cta-text h2 {

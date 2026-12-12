@@ -1,0 +1,63 @@
+.loisirs-tag {
+    font-size: 0.82rem;
+}
+
+.loisirs-intro {
+    max-width: 700px;
+}
+
+.loisir-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.loisir-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+.loisir-card .badge {
+    align-self: flex-start;
+    width: fit-content;
+}
+
+/* --- Format PAYSAGE (16:9, 4:3) : photo en haut --- */
+.loisir-paysage .card-img-top {
+    width: 110%;
+    height: 230px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* --- Format PORTRAIT (9:16, 3:4) --- */
+/* Sur mobile : photo affichée en entier sur fond gris doux */
+.loisir-portrait .card-img-top {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background-color: var(--bg-surface);
+}
+
+/* Sur tablette et PC : photo pleine hauteur à gauche, contenu calé en haut à droite */
+@media (min-width: 576px) {
+    .loisir-portrait {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .loisir-portrait .card-img-top {
+        width: 42%;
+        height: auto;
+        min-height: 280px;
+        align-self: stretch;
+        flex-shrink: 0;
+        border-radius: 0;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+
+    .loisir-portrait .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+}
